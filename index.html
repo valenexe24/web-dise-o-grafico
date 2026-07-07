@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CROMA — Estudio de diseño gráfico, branding y redes sociales</title>
+<meta name="description" content="CROMA es un estudio de diseño gráfico especializado en identidad de marca, logos, community management y diseño para redes sociales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFEBE2;
+    --paper-soft: #E5E0D4;
+    --ink: #171A1F;
+    --ink-soft: #4A4E57;
+    --line: rgba(23,26,31,0.14);
+    --cobalt: #2F4CFF;
+    --coral: #FF5A38;
+    --yellow: #F0BE0E;
+    --magenta: #E63888;
+    --radius: 2px;
+    --maxw: 1180px;
+    --ease: cubic-bezier(.16,.8,.3,1);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px; height:1px;
+    background:var(--ink-soft);
+    display:inline-block;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(239,235,226,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:-0.02em;
+    text-decoration:none;
+  }
+  .brand svg{ width:28px; height:28px; }
+  .navlinks{
+    display:flex;
+    gap:36px;
+    list-style:none;
+    margin:0; padding:0;
+    font-size:14px;
+    font-weight:500;
+  }
+  .navlinks a{
+    text-decoration:none;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    height:2px; width:0;
+    background:var(--coral);
+    transition:width .25s var(--ease);
+  }
+  .navlinks a:hover::after{ width:100%; }
+
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    color:var(--paper);
+    background:var(--ink);
+    padding:10px 18px;
+    border-radius:var(--radius);
+    white-space:nowrap;
+    transition:background .2s var(--ease), transform .2s var(--ease);
+  }
+  .nav-cta:hover{ background:var(--cobalt); transform:translateY(-1px); }
+
+  .menu-btn{
+    display:none;
+    background:none; border:none; cursor:pointer;
+    padding:8px;
+  }
+  .menu-btn span{
+    display:block; width:22px; height:2px; background:var(--ink);
+    margin:5px 0; transition:transform .2s var(--ease), opacity .2s var(--ease);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap:56px;
+    align-items:start;
+  }
+  .hero h1{
+    font-size:clamp(40px, 5.4vw, 72px);
+    line-height:1.03;
+    font-weight:700;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--cobalt);
+  }
+  .hero p.lede{
+    margin-top:24px;
+    max-width:46ch;
+    font-size:18px;
+    color:var(--ink-soft);
+  }
+  .hero-ctas{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+    border:1px solid var(--ink);
+  }
+  .btn.primary{ background:var(--ink); color:var(--paper); }
+  .btn.primary:hover{ background:var(--cobalt); border-color:var(--cobalt); transform:translateY(-1px); }
+  .btn.ghost{ background:transparent; color:var(--ink); }
+  .btn.ghost:hover{ background:var(--ink); color:var(--paper); transform:translateY(-1px); }
+
+  /* Signature swatch strip */
+  .swatches{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    border-left:1px solid var(--line);
+    padding-left:28px;
+  }
+  .swatch-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .swatch{
+    display:grid;
+    grid-template-columns: 40px 1fr;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:var(--ink);
+    padding:10px;
+    border-radius:var(--radius);
+    transition:background .2s var(--ease), transform .2s var(--ease);
+  }
+  .swatch:hover{ background:rgba(23,26,31,0.05); transform:translateX(4px); }
+  .chip{
+    width:40px; height:40px;
+    border-radius:3px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+    flex-shrink:0;
+  }
+  .swatch-text{ display:flex; flex-direction:column; }
+  .swatch-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.06em;
+  }
+  .swatch-name{ font-size:14.5px; font-weight:500; }
+
+  .c-cobalt{ background:var(--cobalt); }
+  .c-coral{ background:var(--coral); }
+  .c-yellow{ background:var(--yellow); }
+  .c-magenta{ background:var(--magenta); }
+
+  /* ---------- SECTION BASE ---------- */
+  section{ padding:96px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(30px,3.6vw,44px);
+    margin-top:14px;
+    font-weight:600;
+  }
+  section.on-ink{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  section.on-ink .eyebrow{ color:rgba(239,235,226,0.6); }
+  section.on-ink .eyebrow::before{ background:rgba(239,235,226,0.6); }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--paper);
+    padding:36px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s var(--ease), transform .6s var(--ease);
+  }
+  .service-card.in-view{ opacity:1; transform:none; }
+  .service-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .service-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+  }
+  .service-dot{ width:14px; height:14px; border-radius:50%; }
+  .service-card h3{ font-size:23px; font-weight:600; }
+  .service-card p{ color:var(--ink-soft); margin:0; font-size:15px; }
+  .service-list{
+    list-style:none;
+    margin:6px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    font-size:14px;
+  }
+  .service-list li{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .service-list li::before{
+    content:"—";
+    color:var(--ink-soft);
+  }
+
+  /* ---------- PROCESS ---------- */
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .process-item{
+    padding:28px 20px 0 0;
+    border-left:1px solid var(--line);
+    padding-left:24px;
+    padding-bottom:8px;
+  }
+  .process-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--coral);
+  }
+  .process-item h3{
+    font-size:19px;
+    margin-top:12px;
+    font-weight:600;
+  }
+  .process-item p{
+    margin-top:10px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- PORTFOLIO ---------- */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .work-card{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--paper-soft);
+  }
+  .work-visual{
+    aspect-ratio:4/3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .work-meta{
+    padding:18px 20px 22px;
+  }
+  .work-meta .service-code{ display:block; margin-bottom:6px; }
+  .work-meta h3{ font-size:17px; font-weight:600; }
+  .work-meta p{ margin:6px 0 0; font-size:13.5px; color:var(--ink-soft); }
+
+  /* mini mockups */
+  .grid9{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(3,1fr);
+    gap:3px;
+    width:76%;
+    height:76%;
+  }
+  .grid9 div{ background:rgba(255,255,255,0.35); }
+  .grid9 div:nth-child(2n){ background:rgba(255,255,255,0.55); }
+  .grid9 div:nth-child(4n){ background:rgba(0,0,0,0.08); }
+
+  .card-mock{
+    width:70%;
+    aspect-ratio:1.6/1;
+    background:var(--ink);
+    border-radius:6px;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .card-mock .cm-logo{ width:22px; height:22px; }
+  .card-mock .cm-text{
+    font-family:'IBM Plex Mono', monospace;
+    color:rgba(239,235,226,0.7);
+    font-size:9px;
+    letter-spacing:.08em;
+  }
+
+  .logo-set{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    width:78%;
+  }
+  .logo-set div{
+    aspect-ratio:1;
+    background:rgba(255,255,255,0.4);
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .logo-set svg{ width:55%; height:55%; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .quote-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+  .quote{
+    border-top:2px solid var(--coral);
+    padding-top:18px;
+  }
+  .quote p{
+    font-size:16px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:500;
+    line-height:1.4;
+    margin:0 0 16px;
+  }
+  .quote-who{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:end;
+  }
+  .contact h2{
+    font-size:clamp(32px,4.4vw,52px);
+    font-weight:600;
+    line-height:1.08;
+  }
+  .contact p.lede{ color:rgba(239,235,226,0.7); margin-top:18px; max-width:44ch; }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid rgba(239,235,226,0.2);
+  }
+  .contact-links a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 0;
+    border-bottom:1px solid rgba(239,235,226,0.2);
+    text-decoration:none;
+    color:var(--paper);
+    font-size:18px;
+    font-family:'Space Grotesk', sans-serif;
+    transition:padding-left .2s var(--ease), color .2s var(--ease);
+  }
+  .contact-links a span.arr{ font-family:'IBM Plex Mono', monospace; font-size:14px; color:rgba(239,235,226,0.5); }
+  .contact-links a:hover{ padding-left:8px; color:var(--yellow); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:32px 0;
+    border-top:1px solid var(--line);
+  }
+  .footer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .footer-row a{ text-decoration:none; color:var(--ink-soft); }
+  .footer-row a:hover{ color:var(--ink); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .swatches{ border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:24px; margin-top:12px; }
+    .services-grid{ grid-template-columns:1fr; }
+    .process-list{ grid-template-columns:repeat(2,1fr); row-gap:28px; }
+    .work-grid{ grid-template-columns:repeat(2,1fr); }
+    .quote-strip{ grid-template-columns:1fr; gap:28px; }
+    .contact-grid{ grid-template-columns:1fr; gap:40px; }
+  }
+
+  @media (max-width: 640px){
+    .wrap{ padding:0 20px; }
+    .navlinks{
+      position:absolute;
+      top:76px; left:0; right:0;
+      background:var(--paper);
+      flex-direction:column;
+      gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .3s var(--ease);
+    }
+    .navlinks.open{ max-height:320px; }
+    .navlinks li{ width:100%; }
+    .navlinks a{ display:block; padding:16px 20px; }
+    .navlinks a::after{ display:none; }
+    .nav-cta{ display:none; }
+    .menu-btn{ display:block; }
+    section{ padding:64px 0; }
+    .work-grid{ grid-template-columns:1fr; }
+    .process-list{ grid-template-columns:1fr; }
+    .process-item{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 28 28" fill="none">
+        <circle cx="10" cy="10" r="8" fill="#2F4CFF" opacity="0.85"/>
+        <circle cx="18" cy="10" r="8" fill="#FF5A38" opacity="0.85"/>
+        <circle cx="14" cy="17" r="8" fill="#F0BE0E" opacity="0.85"/>
+      </svg>
+      CROMA
+    </a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#trabajo">Trabajo</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Escribinos ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Identidades que se notan<br>en el <em>timeline</em>.</h1>
+        <p class="lede">Somos un estudio de diseño gráfico. Construimos marcas desde el logo hasta el último post: identidad visual, branding, community management y diseño para redes sociales, todo bajo una misma dirección de arte.</p>
+        <div class="hero-ctas">
+          <a href="#servicios" class="btn primary">Ver servicios</a>
+          <a href="#contacto" class="btn ghost">Contanos tu proyecto</a>
+        </div>
+      </div>
+      <nav class="swatches" aria-label="Servicios">
+        <span class="swatch-label">Carta de servicios</span>
+        <a href="#servicios" class="swatch">
+          <span class="chip c-cobalt"></span>
+          <span class="swatch-text">
+            <span class="swatch-code">001 · COBALTO</span>
+            <span class="swatch-name">Identidad &amp; Branding</span>
+          </span>
+        </a>
+        <a href="#servicios" class="swatch">
+          <span class="chip c-coral"></span>
+          <span class="swatch-text">
+            <span class="swatch-code">002 · CORAL</span>
+            <span class="swatch-name">Diseño de Logos</span>
+          </span>
+        </a>
+        <a href="#servicios" class="swatch">
+          <span class="chip c-yellow"></span>
+          <span class="swatch-text">
+            <span class="swatch-code">003 · AMARILLO</span>
+            <span class="swatch-name">Community Management</span>
+          </span>
+        </a>
+        <a href="#servicios" class="swatch">
+          <span class="chip c-magenta"></span>
+          <span class="swatch-text">
+            <span class="swatch-code">004 · MAGENTA</span>
+            <span class="swatch-name">Diseño para Redes</span>
+          </span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Carta de servicios</span>
+        <h2>Cuatro formas de construir marca.</h2>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-top">
+            <span class="service-code">001 · COBALTO</span>
+            <span class="service-dot c-cobalt"></span>
+          </div>
+          <h3>Identidad &amp; Branding</h3>
+          <p>Construimos el sistema visual completo: paleta, tipografía, tono de voz y aplicaciones. La base sobre la que se apoya todo lo demás.</p>
+          <ul class="service-list">
+            <li>Manual de marca</li>
+            <li>Paleta y tipografías</li>
+            <li>Aplicaciones de papelería</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-top">
+            <span class="service-code">002 · CORAL</span>
+            <span class="service-dot c-coral"></span>
+          </div>
+          <h3>Diseño de Logos</h3>
+          <p>Un logo tiene que funcionar en un favicon de 16px y en un cartel de vidriera. Exploramos varias direcciones antes de cerrar una sola.</p>
+          <ul class="service-list">
+            <li>Isotipo, isologo y logotipo</li>
+            <li>Variantes en positivo y negativo</li>
+            <li>Archivos listos para imprenta y web</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-top">
+            <span class="service-code">003 · AMARILLO</span>
+            <span class="service-dot c-yellow"></span>
+          </div>
+          <h3>Community Management</h3>
+          <p>Gestionamos las redes con calendario, copys y respuesta a la comunidad, siempre alineados a la estrategia de marca.</p>
+          <ul class="service-list">
+            <li>Calendario de contenidos</li>
+            <li>Redacción de copys</li>
+            <li>Reportes mensuales</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-top">
+            <span class="service-code">004 · MAGENTA</span>
+            <span class="service-dot c-magenta"></span>
+          </div>
+          <h3>Diseño para Redes Sociales</h3>
+          <p>Piezas gráficas pensadas para el feed, las historias y los reels, con un sistema que se sostiene post tras post.</p>
+          <ul class="service-list">
+            <li>Templates de feed e historias</li>
+            <li>Cobertura de eventos y lanzamientos</li>
+            <li>Piezas para pauta</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Cuatro pasos, un solo hilo conductor.</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-item">
+          <span class="process-num">01</span>
+          <h3>Brief</h3>
+          <p>Escuchamos objetivos, referencias y el contexto real del negocio antes de dibujar nada.</p>
+        </div>
+        <div class="process-item">
+          <span class="process-num">02</span>
+          <h3>Concepto</h3>
+          <p>Proponemos dos o tres direcciones con fundamento, no variaciones al azar.</p>
+        </div>
+        <div class="process-item">
+          <span class="process-num">03</span>
+          <h3>Diseño</h3>
+          <p>Desarrollamos la dirección elegida hasta el último detalle y aplicación.</p>
+        </div>
+        <div class="process-item">
+          <span class="process-num">04</span>
+          <h3>Entrega</h3>
+          <p>Archivos finales, manual de uso y acompañamiento en la puesta en marcha.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRABAJO -->
+  <section id="trabajo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Trabajo</span>
+        <h2>Piezas de estudio.</h2>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-visual" style="background:var(--cobalt);">
+            <div class="logo-set">
+              <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><polygon points="12,3 21,20 3,20" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><path d="M12 2 L15 9 L22 9 L16 14 L18 21 L12 17 L6 21 L8 14 L2 9 L9 9 Z" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="6" fill="#171A1F"/><circle cx="16" cy="12" r="6" fill="none" stroke="#171A1F" stroke-width="2"/></svg></div>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="service-code">NORTE CAFÉ · Isotipo</span>
+            <h3>Exploración de marca</h3>
+            <p>Seis direcciones de isotipo antes de cerrar la dirección final.</p>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-visual" style="background:var(--coral);">
+            <div class="grid9">
+              <div></div><div></div><div></div>
+              <div></div><div></div><div></div>
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="service-code">LUNA STUDIO · Feed</span>
+            <h3>Sistema para Instagram</h3>
+            <p>Grilla de nueve piezas con un mismo lenguaje tipográfico.</p>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-visual" style="background:var(--yellow);">
+            <div class="card-mock">
+              <svg class="cm-logo" viewBox="0 0 28 28"><circle cx="14" cy="14" r="11" fill="none" stroke="#EFEBE2" stroke-width="2"/></svg>
+              <span class="cm-text">RUTA VERDE — TARJETA PERSONAL</span>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="service-code">RUTA VERDE · Papelería</span>
+            <h3>Aplicación de marca</h3>
+            <p>Tarjetas personales derivadas del manual de identidad.</p>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-visual" style="background:var(--magenta);">
+            <div class="logo-set">
+              <div><svg viewBox="0 0 24 24"><path d="M4 20 L12 4 L20 20 Z" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="5" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><path d="M12 3 A9 9 0 1 1 3 12" fill="none" stroke="#171A1F" stroke-width="2.5"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" fill="#171A1F"/><rect x="13" y="13" width="8" height="8" fill="#171A1F"/></svg></div>
+              <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" fill="#171A1F"/><rect x="8" y="14" width="8" height="7" fill="#171A1F"/></svg></div>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="service-code">MAREA · Isologo</span>
+            <h3>Sistema de marca</h3>
+            <p>Variaciones de isologo para redes, packaging y cartelería.</p>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-visual" style="background:var(--ink);">
+            <div class="grid9">
+              <div></div><div></div><div></div>
+              <div></div><div></div><div></div>
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="service-code">NORTE CAFÉ · Stories</span>
+            <h3>Templates de historias</h3>
+            <p>Set editable para lanzamientos, promos y novedades.</p>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-visual" style="background:var(--paper-soft);">
+            <div class="card-mock" style="background:var(--ink);">
+              <svg class="cm-logo" viewBox="0 0 28 28"><rect x="6" y="6" width="16" height="16" fill="#EFEBE2"/></svg>
+              <span class="cm-text">LUNA STUDIO — MANUAL DE MARCA</span>
+            </div>
+          </div>
+          <div class="work-meta">
+            <span class="service-code">LUNA STUDIO · Manual</span>
+            <h3>Documento de identidad</h3>
+            <p>Reglas de uso de logo, paleta, tipografía y tono de voz.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lo que dicen</span>
+        <h2>Marcas que ya pasaron por el estudio.</h2>
+      </div>
+      <div class="quote-strip">
+        <div class="quote">
+          <p>"Llegamos con un logo hecho apurado y salimos con una identidad completa que usamos todos los días."</p>
+          <span class="quote-who">Marca de indumentaria · Cliente desde 2024</span>
+        </div>
+        <div class="quote">
+          <p>"El calendario de contenidos nos ordenó la cabeza. Ahora las redes tienen un ritmo real."</p>
+          <span class="quote-who">Local gastronómico · Cliente desde 2025</span>
+        </div>
+        <div class="quote">
+          <p>"Cada pieza nueva se entiende que es nuestra, sin repetir siempre lo mismo."</p>
+          <span class="quote-who">Estudio de arquitectura · Cliente desde 2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="on-ink">
+    <div class="wrap contact-grid contact">
+      <div>
+        <span class="eyebrow">Contacto</span>
+        <h2>¿Con qué proyecto<br>te ayudamos?</h2>
+        <p class="lede">Contanos qué necesitás — un logo, una identidad completa o una mano con las redes — y te respondemos con los próximos pasos.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:hola@croma-estudio.com">Email <span class="arr">hola@croma-estudio.com ↗</span></a>
+        <a href="https://instagram.com/croma.estudio" target="_blank" rel="noopener">Instagram <span class="arr">@croma.estudio ↗</span></a>
+        <a href="https://wa.me/5491100000000" target="_blank" rel="noopener">WhatsApp <span class="arr">+54 9 11 0000-0000 ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 CROMA Estudio</span>
+    <span><a href="#top">Volver arriba ↑</a></span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  var menuBtn = document.getElementById('menuBtn');
+  var navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navlinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navlinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Reveal service cards on scroll
+  var cards = document.querySelectorAll('.service-card');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function(c){ io.observe(c); });
+  } else {
+    cards.forEach(function(c){ c.classList.add('in-view'); });
+  }
+</script>
+
+</body>
+</html>
